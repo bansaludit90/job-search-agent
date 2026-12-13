@@ -35,7 +35,8 @@ def init_engine(url: str | None = None):
     global engine, DB_MODE
     settings.ensure_dirs()
     if url:
-        engine = create_engine(url, connect_args={"check_same_thread": False})
+        from sqlalchemy.pool import StaticPool
+        engine = create_engine(url, connect_args={"check_same_thread": False}, poolclass=StaticPool)
         DB_MODE = "sqlite-test"
     elif HAVE_SQLCIPHER:
         key = crypto.db_key()

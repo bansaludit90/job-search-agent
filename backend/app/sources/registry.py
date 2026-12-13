@@ -42,8 +42,6 @@ def token_candidates(company_name: str) -> list[str]:
     base = re.sub(r"[^a-z0-9 ]", "", company_name.lower()).strip()
     words = base.split()
     cands = ["".join(words), "-".join(words)]
-    if words:
-        cands.append(words[0])
     seen, out = set(), []
     for c in cands:
         if c and c not in seen:
